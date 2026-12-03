@@ -1,0 +1,25 @@
+name: Criar infra através do Terraform
+
+on:
+  workflow_dispatch:
+
+  permissions:
+    id-token: write
+    contents: read
+
+jobs:
+  plan:
+    uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/terraform-plan.yml@main
+    with:
+      working-directory: ./iac
+    secrets:
+      AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+
+  apply:
+    needs: plan
+    if: ${{ needs.plan.result == 'success' }}
+    uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/terraform-apply.yml@main
+    with:
+      working-directory: ./iac
+    secrets:
+      AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
