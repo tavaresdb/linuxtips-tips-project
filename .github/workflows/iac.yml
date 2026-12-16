@@ -1,4 +1,4 @@
-name: Criar infra através do Terraform
+name: Criar e/ou destruir infra através do Terraform
 
 on:
   workflow_dispatch:
