@@ -2,24 +2,55 @@ name: Criar infra através do Terraform
 
 on:
   workflow_dispatch:
+    inputs:
+      action:
+        description: "Escolha o que acontece no run deste workflow"
+        type: choice
+        options:
+          - apply
+          - destroy
+        default: apply
+      working-directory:
+        description: "Diretorio onde esta o codigo Terraform"
+        type: string
+        default: iac
 
-  permissions:
-    id-token: write
-    contents: read
+permissions:
+  id-token: write
+  contents: read
+
+# Trecho comentado pra fins de histórico / aprendizado
+# jobs:
+#   plan:
+#     if: ${{ inputs.action == 'apply' }}
+#     uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/terraform-plan.yml@main
+#     with:
+#       working-directory: iac
+#     secrets:
+#       AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+# 
+#   apply:
+#     needs: plan
+#     if: ${{ needs.plan.result == 'success' && inputs.action == 'apply' }}
+#     uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/terraform-apply.yml@main
+#     with:
+#       working-directory: iac
+#     secrets:
+#       AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+# 
+#   destroy:
+#     if: ${{ inputs.action == 'destroy' }}
+#     uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/terraform-destroy-apply.yml@main
+#     with:
+#       working-directory: iac
+#     secrets:
+#       AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
 
 jobs:
-  plan:
-    uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/terraform-plan.yml@main
+  terraform-job:
+    uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/template.yml@main
     with:
-      working-directory: ./iac
-    secrets:
-      AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
-
-  apply:
-    needs: plan
-    if: ${{ needs.plan.result == 'success' }}
-    uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/terraform-apply.yml@main
-    with:
-      working-directory: ./iac
+      action: ${{ inputs.action }}
+      working-directory: ${{ inputs.working-directory }}
     secrets:
       AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
