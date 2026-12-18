@@ -1,15 +1,13 @@
 data "aws_availability_zones" "available" {}
 
 locals {
-  name    = "demo-postgresql"
+  db_name     = "demo-postgresql"
 
   vpc_cidr = "10.0.0.0/16"
   azs      = slice(data.aws_availability_zones.available.names, 0, 3)
 
-  tags = {
-    Name       = local.name
-    Example    = local.name
-    Repository = "https://github.com/terraform-aws-modules/terraform-aws-rds"
+  db_tags = {
+    Name   = local.db_name
   }
 }
 
@@ -18,9 +16,10 @@ locals {
 ################################################################################
 
 module "db" {
-  source = "terraform-aws-modules/rds/aws"
+  source  = "terraform-aws-modules/rds/aws"
+  version = "~> 6.0"
 
-  identifier = local.name
+  identifier = local.db_name
 
   engine                   = "postgres"
   engine_version           = "17"
@@ -32,9 +31,6 @@ module "db" {
   allocated_storage        = 20
   max_allocated_storage    = 100
 
-  # NOTE: Do NOT use 'user' as the value for 'username' as it throws:
-  # "Error creating DB Instance: InvalidParameterValue: MasterUsername
-  # user cannot be used as it is a reserved word used by the engine"
   db_name                  = "demo"
   username                 = "u_postgresql"
   port                     = 5432
@@ -49,16 +45,12 @@ module "db" {
 
   parameters = [
     {
-      name  = "autovacuum"
-      value = 1
-    },
-    {
       name  = "client_encoding"
       value = "utf8"
     }
   ]
 
-  tags = local.tags
+  tags = local.db_tags
 }
 
 ################################################################################
@@ -69,7 +61,7 @@ module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
   version = "~> 6.0"
 
-  name = local.name
+  name = local.db_name
   cidr = local.vpc_cidr
 
   azs              = local.azs
@@ -77,19 +69,22 @@ module "vpc" {
   private_subnets  = [for k, v in local.azs : cidrsubnet(local.vpc_cidr, 8, k + 3)]
   database_subnets = [for k, v in local.azs : cidrsubnet(local.vpc_cidr, 8, k + 6)]
 
+  enable_nat_gateway     = true
+  single_nat_gateway     = false
+  one_nat_gateway_per_az = true
+
   create_database_subnet_group = true
 
-  tags = local.tags
+  tags = local.db_tags
 }
 
 module "security_group" {
   source  = "terraform-aws-modules/security-group/aws"
   version = "~> 5.0"
 
-  name        = local.name
+  name        = local.db_name
   vpc_id      = module.vpc.vpc_id
 
-  # ingress
   ingress_with_cidr_blocks = [
     {
       from_port   = 5432
@@ -100,5 +95,5 @@ module "security_group" {
     },
   ]
 
-  tags = local.tags
+  tags = local.db_tags
 }

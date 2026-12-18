@@ -19,33 +19,6 @@ permissions:
   id-token: write
   contents: read
 
-# Trecho comentado pra fins de histórico / aprendizado
-# jobs:
-#   plan:
-#     if: ${{ inputs.action == 'apply' }}
-#     uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/terraform-plan.yml@main
-#     with:
-#       working-directory: iac
-#     secrets:
-#       AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
-# 
-#   apply:
-#     needs: plan
-#     if: ${{ needs.plan.result == 'success' && inputs.action == 'apply' }}
-#     uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/terraform-apply.yml@main
-#     with:
-#       working-directory: iac
-#     secrets:
-#       AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
-# 
-#   destroy:
-#     if: ${{ inputs.action == 'destroy' }}
-#     uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/terraform-destroy-apply.yml@main
-#     with:
-#       working-directory: iac
-#     secrets:
-#       AWS_ROLE_TO_ASSUME: ${{ secrets.AWS_ROLE_TO_ASSUME }}
-
 jobs:
   terraform-job:
     uses: tavaresdb/linuxtips-terraform-reusable/.github/workflows/template.yml@main
