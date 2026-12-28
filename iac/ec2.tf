@@ -8,6 +8,7 @@ module "runner" {
   ami                         = data.aws_ami.ubuntu.id
   instance_type               = "t3.small"
   subnet_id                   = module.vpc.private_subnets[0]
+  create_security_group       = false  
   vpc_security_group_ids      = [aws_security_group.security_group_app.id]
 
   associate_public_ip_address = false
@@ -16,6 +17,8 @@ module "runner" {
   iam_role_policies = {
     AmazonSSMManagedInstanceCore = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
   }
+  
+  ami_ssm_parameter = null
 
   user_data = templatefile(
     "${path.module}/scripts/runner-user-data.sh",
