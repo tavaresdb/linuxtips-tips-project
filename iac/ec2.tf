@@ -18,8 +18,6 @@ module "runner" {
     AmazonSSMManagedInstanceCore = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
   }
   
-  ami_ssm_parameter = null
-
   user_data = templatefile(
     "${path.module}/scripts/runner-user-data.sh",
     {
