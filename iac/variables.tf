@@ -1,11 +1,11 @@
 variable "project_name" {
-  description = "Nome do projeto para prefixar os recursos"
+  description = "Project name to prefix resources"
   type        = string
   default     = "demo"
 }
 
 variable "common_tags" {
-  description = "Tags comuns para todos os recursos"
+  description = "Common tags for all resources"
   type        = map(string)
   default = {
     Name      = "demo"
