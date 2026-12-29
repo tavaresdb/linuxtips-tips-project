@@ -1,0 +1,67 @@
+$ sudo ls -lh /home/ubuntu/actions-runner
+total 218M
+-rw-rw-r--  1 ubuntu ubuntu 218M Dec 18 21:44 actions-runner-linux-x64-2.338.2.tar.gz
+drwxr-xr-x 17 ubuntu ubuntu  20K Oct 26 14:26 bin
+-rwxr-xr-x  1 ubuntu ubuntu 2.5K Oct 26 14:25 config.sh
+-rwxr-xr-x  1 ubuntu ubuntu  646 Oct 26 14:25 env.sh
+drwxr-xr-x  6 ubuntu ubuntu 4.0K Oct 26 14:26 externals
+-rw-r--r--  1 ubuntu ubuntu 1.8K Oct 26 14:25 run-helper.cmd.template
+-rwxr-xr-x  1 ubuntu ubuntu 2.8K Oct 26 14:25 run-helper.sh.template
+-rwxr-xr-x  1 ubuntu ubuntu 2.9K Oct 26 14:25 run.sh
+-rwxr-xr-x  1 ubuntu ubuntu  751 Oct 26 14:25 safe_sleep.sh
+
+$ sudo -u ubuntu /home/ubuntu/actions-runner/config.sh --url https://github.com/tavaresdb/github-actions-with-liquibase --token xpto
+ldd: ./bin/libcoreclr.so: No such file or directory
+ldd: ./bin/libSystem.Security.Cryptography.Native.OpenSsl.so: No such file or directory
+ldd: ./bin/libSystem.IO.Compression.Native.so: No such file or directory
+
+--------------------------------------------------------------------------------
+|        ____ _ _   _   _       _          _        _   _                      |
+|       / ___(_) |_| | | |_   _| |__      / \   ___| |_(_) ___  _ __  ___      |
+|      | |  _| | __| |_| | | | | '_ \    / _ \ / __| __| |/ _ \| '_ \/ __|     |
+|      | |_| | | |_|  _  | |_| | |_) |  / ___ \ (__| |_| | (_) | | | \__ \     |
+|       \____|_|\__|_| |_|\__,_|_.__/  /_/   \_\___|\__|_|\___/|_| |_|___/     |
+|                                                                              |
+|                       Self-hosted runner registration                        |
+|                                                                              |
+--------------------------------------------------------------------------------
+
+# Authentication
+
+√ Connected to GitHub
+
+# Runner Registration
+
+Enter the name of the runner group to add this runner to: [press Enter for Default] 
+
+Enter the name of runner: [press Enter for ip-10-0-3-149] 
+
+This runner will have the following labels: 'self-hosted', 'Linux', 'X64' 
+Enter any additional labels (ex. label-1,label-2): [press Enter to skip] 
+
+√ Runner successfully added
+
+# Runner settings
+
+Enter name of work folder: [press Enter for _work] 
+
+√ Settings Saved.
+
+$ sudo -u ubuntu /home/ubuntu/actions-runner/run.sh &
+√ Connected to GitHub
+
+Current runner version: '2.338.2'
+2026-12-18 22:14:02Z: Listening for Jobs
+2026-12-18 22:15:43Z: Running job: Liquibase Actions
+2026-12-18 22:16:23Z: Job Liquibase Actions completed with result: Succeeded
+
+$ sudo -u ubuntu /home/ubuntu/actions-runner/config.sh remove --token xpto &
+$ ldd: ./bin/libcoreclr.so: No such file or directory
+ldd: ./bin/libSystem.Security.Cryptography.Native.OpenSsl.so: No such file or directory
+ldd: ./bin/libSystem.IO.Compression.Native.so: No such file or directory
+
+# Runner removal
+
+√ Runner removed successfully
+√ Removed .credentials
+√ Removed .runner

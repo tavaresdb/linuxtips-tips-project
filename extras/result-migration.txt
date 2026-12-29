@@ -1,0 +1,105 @@
+$ psql -h demo-postgresql.xpto.us-east-2.rds.amazonaws.com -d demo -U u_postgresql
+Password for user u_postgresql:
+psql (14.25 (Ubuntu 14.25-0ubuntu0.22.04.2), server 17.9)
+WARNING: psql major version 14, server major version 17.
+         Some psql features might not work.
+SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, compression: off)
+Type "help" for help.
+
+demo=> \dt
+                   List of relations
+ Schema |         Name          | Type  |    Owner     
+--------+-----------------------+-------+--------------
+ public | databasechangelog     | table | u_postgresql
+ public | databasechangeloglock | table | u_postgresql
+ public | person                | table | u_postgresql
+ public | school                | table | u_postgresql
+(4 rows)
+
+demo=> \d person
+                                    Table "public.person"
+  Column  |         Type          | Collation | Nullable |              Default               
+----------+-----------------------+-----------+----------+------------------------------------
+ id       | integer               |           | not null | nextval('person_id_seq'::regclass)
+ name     | character varying(50) |           | not null | 
+ address1 | character varying(50) |           |          | 
+ address2 | character varying(50) |           |          | 
+ city     | character varying(30) |           |          | 
+Indexes:
+    "person_pkey" PRIMARY KEY, btree (id)
+
+demo=> \d school
+                                    Table "public.school"
+  Column  |         Type          | Collation | Nullable |              Default               
+----------+-----------------------+-----------+----------+------------------------------------
+ id       | integer               |           | not null | nextval('school_id_seq'::regclass)
+ name     | character varying(50) |           | not null | 
+ address1 | character varying(50) |           |          | 
+ address2 | character varying(50) |           |          | 
+ city     | character varying(30) |           |          | 
+ state    | character varying(2)  |           |          | 
+Indexes:
+    "school_pkey" PRIMARY KEY, btree (id)
+
+demo=> select * from databasechangelog;
+
+-[ RECORD 1 ]-+-----------------------------------
+id            | 1798484400613
+author        | liquibase
+filename      | liquibase-internal
+dateexecuted  | 2026-12-28 19:00:00.478426
+orderexecuted | 1
+exectype      | EXECUTED
+md5sum        | 9:d41d8cd98f00b204e9800998ecf8427e
+description   | empty
+comments      | 
+tag           | 3
+liquibase     | 5.0.3
+contexts      | 
+labels        | 
+deployment_id | 8484397878
+-[ RECORD 2 ]-+-----------------------------------
+id            | 1
+author        | tavaresdb
+filename      | liquibase/changelogs/changelog.sql
+dateexecuted  | 2026-12-28 19:00:06.366351
+orderexecuted | 2
+exectype      | EXECUTED
+md5sum        | 9:569fe1b8963bca4835c9418b7fb11ed7
+description   | sql
+comments      | add person table
+tag           | 
+liquibase     | 5.0.3
+contexts      | production
+labels        | person
+deployment_id | 8484401388
+-[ RECORD 3 ]-+-----------------------------------
+id            | 2
+author        | tavaresdb
+filename      | liquibase/changelogs/changelog.sql
+dateexecuted  | 2026-12-28 19:00:06.409467
+orderexecuted | 3
+exectype      | EXECUTED
+md5sum        | 9:7a0733e4edafaa71b0a9bfafab3b5b29
+description   | sql
+comments      | add school table
+tag           | 
+liquibase     | 5.0.3
+contexts      | production
+labels        | school
+deployment_id | 8484401388
+-[ RECORD 4 ]-+-----------------------------------
+id            | 3
+author        | tavaresdb
+filename      | liquibase/changelogs/changelog.sql
+dateexecuted  | 2026-12-28 19:00:06.437481
+orderexecuted | 4
+exectype      | EXECUTED
+md5sum        | 9:710907a6f334dd9261cdbf6c9e476fd7
+description   | sql
+comments      | add state to school table
+tag           | 
+liquibase     | 5.0.3
+contexts      | production
+labels        | school
+deployment_id | 848440138
