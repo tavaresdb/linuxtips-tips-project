@@ -1,12 +1,12 @@
-# AWS Infrastructure for GitHub Actions Runner and PostgreSQL
-Terraform configuration to provision the AWS infrastructure required to run a self-hosted GitHub Actions runner and host a private Amazon RDS for PostgreSQL database.
+# AWS Infrastructure for a GitHub Actions Runner and PostgreSQL
+A proof of concept exploring the use of AWS infrastructure to support automated database migrations through a self-hosted GitHub Actions runner.
 
-The architecture provides secure connectivity between the runner and the database while allowing the runner to communicate with GitHub and required external services.
+The architecture provides connectivity between the runner and a private PostgreSQL database, while allowing communication with GitHub and other required external services.
 
 ## Architecture
 The architecture is organized around two main components:
 
-- **EC2 Self-hosted Runner:** Executes GitHub Actions workflows and runs Liquibase migrations. See the [Database Migrations Repository](https://github.com/tavaresdb/github-actions-with-liquibase) for more details.
+- **EC2 Self-hosted Runner:** Executes GitHub Actions workflows and runs Liquibase migrations.
 - **Amazon RDS for PostgreSQL:** Hosts the database targeted by the migrations.
 
 ![](img/architecture.png)
@@ -17,6 +17,13 @@ Infrastructure provisioning and lifecycle management are handled through the rep
 The workflow is responsible for executing the Terraform deployment process and managing infrastructure changes according to the configured pipeline.
 
 Review the workflow configuration and its required GitHub repository settings before triggering a deployment.
+
+Related Project
+- [Liquibase Migrations Repository](https://github.com/tavaresdb/github-actions-with-liquibase)
+
+The related repository contains the Liquibase changelogs and GitHub Actions workflow responsible for applying database schema changes.
+
+> This repository is currently private.
 
 ## License
 This project is provided for learning and demonstration purposes.
