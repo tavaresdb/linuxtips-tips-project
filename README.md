@@ -18,7 +18,7 @@ The workflow is responsible for executing the Terraform deployment process and m
 
 Review the workflow configuration and its required GitHub repository settings before triggering a deployment.
 
-Related Project
+## Related Project
 - [Liquibase Migrations Repository](https://github.com/tavaresdb/github-actions-with-liquibase)
 
 The related repository contains the Liquibase changelogs and GitHub Actions workflow responsible for applying database schema changes.
